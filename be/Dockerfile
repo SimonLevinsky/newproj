@@ -1,4 +1,3 @@
-@"
 FROM python:3.12-slim
 
 WORKDIR /app
@@ -12,4 +11,3 @@ COPY . .
 EXPOSE 5001
 
 CMD ["python", "main.py"]
-"@ | Set-Content -Encoding UTF8 -Path "be\Dockerfile"
