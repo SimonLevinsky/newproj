@@ -1,0 +1,38 @@
+# ─── Frontend ───────────────────────────────────────────
+frontend:
+  replicaCount: 2
+  image:
+    repository: docker-web
+    tag: latest
+    pullPolicy: IfNotPresent
+  service:
+    type: LoadBalancer
+    port: 5002
+  containerPort: 5002
+
+# ─── Backend ────────────────────────────────────────────
+backend:
+  replicaCount: 2
+  image:
+    repository: docker-backend-service
+    tag: latest
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 5001
+  containerPort: 5001
+
+# ─── MySQL ──────────────────────────────────────────────
+mysql:
+  replicaCount: 1
+  image:
+    repository: mysql
+    tag: "5.7"
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 3306
+  containerPort: 3306
+  auth:
+    rootPassword: "123456"
+    database: "crypto_db"
